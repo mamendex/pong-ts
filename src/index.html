@@ -1,18 +1,54 @@
-<html>
+<!doctype html>
+<html lang="en">
     <head>
-        <title>Pong HTML5 TS</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Neon Rally Pong</title>
         <link rel="stylesheet" href="css/app.css" type="text/css" />
     </head>
     <body>
-        <h1>PONG</h1>
-        <div id="header"></div>
-        <div id="content">
-            <canvas id="canvas" width="600" height="480">
-                Navegador não compatível com HTML5 Canvas /
-                Browser not compatible with HTML5 Canvas
-            </canvas>
-        </div>
-        <div id="footer"></div>
-        <script src='app.js'></script>
+        <main class="game-shell">
+            <section class="topbar" aria-label="Match status">
+                <div class="brand">
+                    <span class="brand__kicker">Pong TS</span>
+                    <h1>Neon Rally Pong</h1>
+                </div>
+                <div class="scoreboard" aria-live="polite">
+                    <div class="score">
+                        <span>Player</span>
+                        <strong id="player-score">0</strong>
+                    </div>
+                    <div class="score score--rally">
+                        <span>Rally</span>
+                        <strong id="rally-score">0</strong>
+                    </div>
+                    <div class="score score--cpu">
+                        <span>CPU</span>
+                        <strong id="cpu-score">0</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="court-wrap" aria-label="Game court">
+                <canvas id="canvas" width="900" height="540">
+                    Browser not compatible with HTML5 Canvas.
+                </canvas>
+                <div id="overlay" class="overlay">
+                    <div class="overlay__panel">
+                        <p id="overlay-kicker">Arcade match</p>
+                        <h2 id="overlay-title">Ready?</h2>
+                        <p id="overlay-copy">First to 7 wins. Move with arrow keys or W/S.</p>
+                        <button id="start-button" type="button">Start Rally</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="hudline" aria-label="Controls">
+                <span>Move: Arrow keys or W/S</span>
+                <span>Pause: P or Esc</span>
+                <span>Restart: R</span>
+            </section>
+        </main>
+        <script src="app.js"></script>
     </body>
 </html>
